@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Json JS asynchronous</title>
+</head>
+<body>
+    <p id="demo1"></p>
+    <p id="promise"></p>
+    <p id="call"></p>
+    <script>
+        var myobj = { name: "david", age: "17", grade: "12" };
+        document.write(myobj.name);
+        document.write("<br/>");
+        document.write(myobj.age);
+        document.write("<br/>");
+        document.write(myobj.grade);
+        document.write("<br/>");
+        var mystring = JSON.stringify(myobj);
+        document.write("<br/>");
+        document.write(mystring);
+        var secondobj = JSON.parse(mystring);
+        document.write("<br/>");
+        document.write(secondobj.name);
+
+        // activity-2
+        async function add(a, b) {
+            var sum = a + b; // no need for await here
+            printdata(sum);
+        }
+
+        function printdata(data) {
+            document.getElementById("demo1").innerHTML = "the sum is " + data;
+        }
+        add(12, 23);
+
+        // activity-3
+
+        function sum(a, b) {
+            let response = a + b;
+            display(response);
+        }
+
+        function display(data) { // fixed spelling
+            document.getElementById("promise").innerHTML = "the result of promise is " + data;
+        }
+
+        let promise = new Promise((resolve, reject) => {
+            let x = 0;
+            if (x == 0) {
+                resolve("ok"); // fixed variable name
+            } else {
+                reject("error");
+            }
+        });
+
+        promise.then(
+            function (value) {
+                sum(12, 23);
+            },
+            function (value) {
+                sum("error");
+            }
+        );
+
+        // callback activity
+
+        function calculate(num1, num2, callback) {
+            let result = num1 + num2;
+            callback(result);
+        }
+
+        function print(data) {
+            document.getElementById("call").innerHTML = "the call back result is " + data; // fixed: added 'document.'
+        }
+
+        calculate(34, 45, print);
+    </script>
+</body>
+</html>
